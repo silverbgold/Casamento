@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nosso casamento</title>
+<meta name="claude:search" content="Planejador de casamento em português para um casal usar junto. Compara duas épocas, outono de 2027 e primavera de 2028, e guarda tarefas com prazo, orçamento, convidados, fornecedores, roteiro do dia e perguntas para os dois responderem. Visual de árvore metade outono, metade primavera, em vinho, laranja e rosa. Também: wedding planner, checklist de casamento, lista de convidados.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0811);--ink:light-dark(#2b0a1b,#fcebf2);--mut:light-dark(#74505f,#cda8b7);--tint:light-dark(#fdeef4,#2d1020);--line:light-dark(#ecd3dd,#512a3c);--ac:light-dark(#b5123e,#ff86a3);--on:light-dark(#fff,#2b0a1b);--field:light-dark(#fff,#240c18);--wine:#3b0a24;--mar:#f7a531;--pink:#f6a5c6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,46px)}h3{font-size:24px}p{margin:0;max-width:66ch}a{color:var(--ac)}
+.band{padding:clamp(26px,4vw,52px) max(16px,calc((100% - 1180px)/2))}
+.mut{color:var(--mut)}.sm{font-size:14px}.lead{margin-top:10px;font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+textarea{min-height:92px;resize:vertical;display:block}
+button{min-height:44px;padding:9px 16px;border:0;border-radius:8px;background:var(--tint);cursor:pointer;font-weight:600}
+button.go{background:var(--ac);color:var(--on)}
+button.x{background:none;color:var(--mut);padding:0;width:44px;font-size:20px;font-weight:400}
+:is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid var(--mar);outline-offset:2px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}label>:is(input,select,textarea){font-size:16px;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:var(--wine);color:#fff;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:6px max(10px,calc((100% - 1200px)/2))}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600}
+nav a[aria-current]{background:var(--mar);color:var(--wine)}
+#aviso{background:var(--mar);color:var(--wine);padding:10px 16px;text-align:center;font-weight:600}#aviso p{margin:auto}
+header{background:var(--wine);color:#fff;padding:clamp(20px,3vw,34px) max(16px,calc((100% - 1180px)/2)) clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(40px,7vw,64px)}
+header .nm{font-size:22px;margin-top:10px}
+header .cd{font-size:17px}header .cd b{display:block;font:400 clamp(28px,4vw,38px)/1.1 Gloock,Georgia,serif}
+</style>
+<nav aria-label="Partes do planejador" id="nav">
+<a href="#inicio">Início</a><a href="#data">Data</a><a href="#tarefas">Tarefas</a><a href="#orcamento">Orçamento</a><a href="#convidados">Convidados</a><a href="#fornecedores">Fornecedores</a><a href="#dia">O dia</a><a href="#nos">Nós dois</a>
+</nav>
+<div id="aviso" role="status" hidden></div>
+
+<main>
+<section id="s-inicio">
+<header>
+<div><h1>Nosso casamento</h1>
+<p class="nm">Andrew e Bia</p></div>
+<p class="cd" id="cd"></p>
+</header>
+<style>
+.cena{position:relative;height:clamp(300px,46vh,470px);overflow:hidden;background:#f7a531;--cut:50%}
+.cena svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cena .o{clip-path:inset(0 calc(100% - var(--cut)) 0 0);transition:clip-path .9s cubic-bezier(.3,.7,.2,1)}
+[data-ep=o] .cena{--cut:100%}[data-ep=p] .cena{--cut:0%}
+:root[data-theme=dark] .cena{filter:brightness(.86)}
+.esc{display:grid;grid-template-columns:1fr 1fr}
+.esc button{border-radius:0;min-height:0;text-align:left;font-weight:400;color:var(--wine);padding:22px max(16px,calc((100vw - 1180px)/2)) 24px 16px;background:var(--mar);display:grid;gap:4px;align-content:start}
+.esc button:first-child{padding:22px 16px 24px max(16px,calc((100vw - 1180px)/2))}
+.esc button+button{background:var(--pink)}
+.esc strong{font:400 clamp(24px,4vw,36px)/1.08 Gloock,Georgia,serif}
+.esc em{font-style:normal;justify-self:start;margin-top:8px;padding:9px 16px;border-radius:8px;background:var(--wine);color:#fff;font-weight:600}
+.esc [aria-pressed=true] em{background:#fff;color:var(--wine)}
+.esc button:focus-visible{outline-color:var(--wine);outline-offset:-6px}
+</style>
+<div class="cena" role="img" aria-label="Um casal debaixo de uma grande árvore, metade com folhas de outono e metade com flores de primavera"><svg id="cp" viewBox="-900 0 3000 600" preserveAspectRatio="xMidYMax slice"></svg><svg id="co" class="o" viewBox="-900 0 3000 600" preserveAspectRatio="xMidYMax slice"></svg></div>
+<div class="esc" id="esc"></div>
+<style>
+.ini{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px 64px}
+.fig{padding:0 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}.fig:last-child{border:0;margin:0}
+.fig b{display:block;font:400 clamp(36px,5vw,50px)/1.1 Gloock,Georgia,serif}
+@media(max-width:760px){.ini{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band ini"><div><h2>Próximos passos</h2><p class="lead mut" id="pbase"></p><div id="prox" style="margin:16px 0"></div><button id="cop">Copiar resumo para mandar no WhatsApp</button></div><div id="figs"></div></div>
+</section>
+
+<section id="s-data" hidden>
+<style>
+.ep{display:grid;grid-template-columns:1fr 1fr}
+.ep>div{color:#2b0a1b;background:#ffd48f;padding:clamp(24px,3vw,40px) clamp(16px,3vw,40px) 34px max(16px,calc((100vw - 1180px)/2))}
+.ep>div+div{background:#fbcfe0;padding-left:clamp(16px,3vw,40px);padding-right:max(16px,calc((100vw - 1180px)/2))}
+.ep .big{font:400 clamp(36px,5vw,56px)/1.05 Gloock,Georgia,serif;margin:14px 0 2px}
+.ep dl{margin:20px 0 26px;display:grid;gap:12px}.ep dt{font-size:14px}.ep dd{margin:0;font-weight:600}
+.ep h4{margin:22px 0 8px;font-size:18px}
+.sab{background:#ffffffb8;border-radius:10px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.sab.on{background:var(--wine);color:#fff}.sab b{font-size:18px}.sab p{font-size:14px;grid-column:1/-1}
+.sab .bt{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.sab button{background:#fff;color:#2b0a1b;border:1px solid #2b0a1b33;padding:8px 12px;font-size:14px}
+.sab button[aria-pressed=true]{background:#b5123e;color:#fff;border-color:#b5123e}
+.outra{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:18px}.outra label{width:220px}
+@media(max-width:700px){.ep{grid-template-columns:minmax(0,1fr)}.ep>div,.ep>div+div{padding:26px 16px}}
+</style>
+<div class="band"><h2>Qual vai ser o nosso dia?</h2><p class="lead">São 18 sábados possíveis nas duas épocas. Cada um marca os que gosta, e os que os dois marcarem ficam fáceis de ver. Quando escolherem, todos os prazos do planejador mudam sozinhos.</p></div>
+<div class="ep" id="ep"></div>
+<div class="band"><h3>Preferem uma sexta, um domingo ou outro mês?</h3><p class="lead mut">Sexta e domingo costumam sair mais barato que sábado. Perguntem o preço dos três dias em cada local.</p>
+<div class="outra"><label>Outra data<input type="date" id="outra" min="2027-01-01" max="2029-12-31"></label><button class="go" data-a="outra">Usar esta data</button><button data-a="limpa">Voltar a deixar em aberto</button></div>
+<p class="sm mut" style="margin-top:22px">Temperaturas são médias aproximadas das máximas em Boston. Pôr do sol calculado para a região de Marlborough. Cor das folhas: <a href="https://www.mass.gov/location-details/fall-foliage-season-in-the-parks">parques de Massachusetts</a>. O pico muda um pouco a cada ano.</p></div>
+</section>
+
+<section id="s-tarefas" hidden>
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}.seg button[aria-pressed=true]{background:var(--wine);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--pink);color:var(--wine)}
+.bar{height:14px;border-radius:7px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:7px}
+.fase{margin-top:36px}.fase>div:first-child{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.fase .ja{color:var(--ac);font-weight:700}
+.t{display:grid;grid-template-columns:44px minmax(0,1fr) 132px 44px;gap:0 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.t input[type=checkbox]{width:26px;height:26px;min-height:0;margin:9px;accent-color:var(--ac)}
+.t b{font-weight:600}.t p{font-size:14px;color:var(--mut)}.t.ok b{text-decoration:line-through;color:var(--mut)}
+.add{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end;background:var(--tint);padding:18px;border-radius:12px;margin-top:22px}.add .w{grid-column:span 2}
+@media(max-width:600px){.t{grid-template-columns:44px minmax(0,1fr) 44px}.t select{grid-column:2;grid-row:2;margin-top:6px;width:150px}.t .x{grid-column:3;grid-row:1}.t.c{grid-template-columns:44px minmax(0,1fr)}.add{grid-template-columns:1fr 1fr}}
+.t.c{grid-template-columns:44px minmax(0,1fr)}
+</style>
+<div class="band"><h2>Tarefas</h2><p class="lead" id="tbase"></p><div id="tprog" style="margin-top:18px"></div>
+<div class="seg" id="tf"></div>
+<form class="add" data-f="tasks"><label class="w">Nova tarefa<input id="f-tt" required maxlength="160"></label><label>Etapa<select id="f-tp"></select></label><label>Quem cuida<select id="f-tq" class="quem"></select></label><button class="go">Adicionar</button></form>
+<div id="tl"></div></div>
+</section>
+
+<section id="s-orcamento" hidden>
+<style>
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.tres input{font-size:22px;min-height:54px}
+.poup{display:grid;gap:14px;margin-top:18px}.poup div{display:grid;gap:4px}
+.poup span{display:flex;align-items:center;min-height:58px;padding:6px 16px;border-radius:8px;color:var(--wine);background:var(--mar);font:400 24px/1.1 Gloock,Georgia,serif;white-space:nowrap;min-width:max-content}
+.poup div+div span{background:var(--pink)}
+.or{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.or label{font-size:0;gap:0}.or label input{text-align:right}.or.h{font-size:14px;color:var(--mut);border-bottom:2px solid var(--ink)}.or.h span{text-align:right}.or.h span:first-child{text-align:left}
+.or.f{border-top:2px solid var(--ink);border-bottom:0;font-weight:700;font-size:18px}.or.f span{text-align:right}.or.f span:first-child{text-align:left}
+@media(max-width:640px){.tres{grid-template-columns:1fr 1fr}.tres label:first-child{grid-column:1/-1}.or{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}.or>:first-child{grid-column:1/-1}.or label{font-size:13px;gap:2px}.or label input{padding:8px 6px;font-size:16px}.or.h{display:none}.or.f{font-size:15px}.or.f span{text-align:left}.or.f small{display:block;font-weight:400;color:var(--mut)}}
+@media(min-width:641px){.or.f small{display:none}}
+</style>
+<div class="band"><h2>Orçamento</h2>
+<div class="tres"><label>Quanto queremos gastar no total<input id="o-t" data-s="plan|main|total" data-n inputmode="decimal" placeholder="US$ 25.000"></label><label>Já guardado<input id="o-g" data-s="plan|main|saved" data-n inputmode="decimal" placeholder="US$ 0"></label><label>Convidados previstos<input id="o-c" data-s="plan|main|people" data-n data-i inputmode="numeric" placeholder="100"></label></div>
+<p class="lead" id="oinfo"></p></div>
+<div class="band" style="background:var(--tint)"><h3>Quanto guardar por mês em cada época</h3><div class="poup" id="poup"></div></div>
+<div class="band"><h3>Para onde vai o dinheiro</h3><p class="lead mut">A porcentagem é uma sugestão de partida. Mudem o previsto como quiserem.</p>
+<div class="or h" style="margin-top:14px"><span>Item</span><span>Previsto</span><span>Contratado</span><span>Pago</span></div>
+<div id="ol"></div><div id="ot"></div>
+<form class="add" data-f="budget"><label class="w">Outro item<input id="f-bn" required maxlength="80"></label><label>Previsto<input id="f-bv" inputmode="decimal"></label><button class="go">Adicionar</button></form>
+<p class="sm mut" style="margin-top:24px">Para comparar: a média em Massachusetts foi de US$ 45.000, sem contar o anel de noivado (<a href="https://www.theknot.com/content/average-wedding-cost">The Knot, estudo de 2026</a>). Uma estimativa para 100 a 150 convidados em Westborough ficou entre US$ 21.677 e US$ 26.495 (<a href="https://wedding.report/action/wedding_cost.estimate/budgetid/AA34EE55-F880-6FBF-58A761BFD83DE0CA">Wedding Report, 2026</a>).</p></div>
+</section>
+
+<section id="s-convidados" hidden>
+<style>
+.nums{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:18px}@media(max-width:600px){.nums{display:grid;grid-template-columns:1fr 1fr}}.nums b{display:block;font:400 clamp(36px,6vw,54px)/1 Gloock,Georgia,serif}
+.g{display:grid;grid-template-columns:minmax(0,1.6fr) 76px 130px 150px 90px minmax(0,1.3fr) 44px;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:end}
+.g label{font-size:13px}
+@media(max-width:860px){.g{grid-template-columns:repeat(6,minmax(0,1fr));background:var(--tint);border:0;border-radius:12px;padding:12px;margin-bottom:10px}.g label:nth-child(1){grid-column:span 4}.g label:nth-child(2){grid-column:span 2}.g label:nth-child(3),.g label:nth-child(4){grid-column:span 3}.g label:nth-child(5){grid-column:span 2}.g label:nth-child(6){grid-column:span 3}.g button{grid-column:span 1;justify-self:end}}
+.fer{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 10px}.fer input{flex:1 1 200px}.fer select{flex:0 1 190px}
+.vaz{padding:26px 0;font-size:17px}
+</style>
+<div class="band"><h2>Convidados</h2><div class="nums" id="gn"></div>
+<form class="add" data-f="guests"><label class="w">Pessoa ou família<input id="f-gn" required maxlength="100" placeholder="Família Silva"></label><label>Quantos são<input id="f-gq" inputmode="numeric" value="1"></label><label>Lado<select id="f-gl" class="quem"></select></label><button class="go">Adicionar</button></form>
+<div class="fer"><input id="gb" type="search" placeholder="Procurar pelo nome" aria-label="Procurar convidado"><select id="gf" aria-label="Filtrar por resposta"><option value="">Todas as respostas</option></select><button id="gc">Copiar lista</button></div>
+<div id="gl"></div></div>
+</section>
+
+<section id="s-fornecedores" hidden>
+<style>
+.v{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 130px 150px 44px;gap:8px;padding:14px 0;border-bottom:1px solid var(--line);align-items:end}
+.v .n{grid-column:1/4}.v .n textarea{min-height:64px}.v .u{grid-column:4/6}
+@media(max-width:760px){.v{grid-template-columns:1fr 1fr;background:var(--tint);border:0;border-radius:12px;padding:12px;margin-bottom:10px}.v .n,.v .u{grid-column:1/-1}.v .x{justify-self:end;grid-column:2}}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:18px}details ul{margin:0 0 18px;padding-left:20px;max-width:70ch}details li{margin:7px 0}
+</style>
+<div class="band"><h2>Fornecedores</h2><p class="lead">Guardem aqui todo orçamento que receberem, mesmo os que não fecharem. Fica fácil comparar.</p>
+<form class="add" data-f="vendors"><label>Tipo<select id="f-vt"></select></label><label class="w">Nome<input id="f-vn" required maxlength="100"></label><label>Preço<input id="f-vp" inputmode="decimal"></label><button class="go">Adicionar</button></form>
+<div id="vl"></div></div>
+<div class="band" style="background:var(--tint)"><h3>O que perguntar antes de assinar</h3>
+<details open><summary>Local da festa</summary><ul><li>Qual é o preço na sexta, no sábado e no domingo nesta época?</li><li>Podemos trazer um buffet de fora, com comida brasileira? Existe taxa por isso?</li><li>A que horas podemos entrar para decorar e a que horas tudo precisa estar limpo?</li><li>Se chover, qual é o plano para a área externa?</li><li>Quanto é o sinal e o que acontece se precisarmos mudar a data?</li><li>Mesas, cadeiras, som, aquecimento e estacionamento estão incluídos?</li></ul></details>
+<details><summary>Buffet</summary><ul><li>O preço por pessoa já inclui equipe, louça, taxa de serviço e imposto?</li><li>Até que dia podemos mudar o número final de convidados?</li><li>Criança paga quanto?</li><li>Como vocês cuidam de alergias e restrições alimentares?</li><li>Quando é a prova do cardápio e quantas pessoas podem ir?</li></ul></details>
+<details><summary>Fotografia e vídeo</summary><ul><li>Quem vai fotografar no dia é a mesma pessoa do portfólio?</li><li>Podemos ver um casamento completo, do começo ao fim?</li><li>Quantas horas estão incluídas e quanto custa a hora extra?</li><li>Em quanto tempo recebemos as fotos e em que formato?</li></ul></details>
+<details><summary>Decoração, música e bolo</summary><ul><li>Montagem, entrega e retirada estão no preço?</li><li>Quais flores estão na época e custam menos?</li><li>Podemos enviar uma lista do que tocar e do que não tocar?</li><li>Quem assume se vocês ficarem doentes no dia?</li></ul></details></div>
+</section>
+
+<section id="s-dia" hidden>
+<style>
+.r{display:grid;grid-template-columns:128px minmax(0,1fr) 44px;gap:8px;padding:7px 0;align-items:center}
+@media(max-width:600px){.r{grid-template-columns:128px minmax(0,1fr) 44px;border-bottom:1px solid var(--line);padding:10px 0}.r input+input{grid-column:1/-1;grid-row:2}.r .x{grid-column:3}}
+.lic{display:grid;gap:0;margin:20px 0 0;padding:0;list-style:none;counter-reset:l}.lic li{counter-increment:l;display:grid;grid-template-columns:52px minmax(0,1fr);padding:14px 0;border-top:1px solid #3b0a2440}.lic li::before{content:counter(l);font:400 34px/1 Gloock,Georgia,serif}
+.lics{background:var(--pink);color:#2b0a1b}.lics a{color:#7a0b2b}.jan{font:400 clamp(24px,4vw,36px)/1.15 Gloock,Georgia,serif;margin-top:14px;max-width:24em}
+</style>
+<div class="band"><h2>O dia</h2><p class="lead" id="dbase"></p>
+<div id="rl" style="margin-top:18px"></div>
+<form class="add" data-f="day"><label>Hora<input id="f-dh" type="time" required></label><label class="w">O que acontece<input id="f-dt" required maxlength="160"></label><button class="go">Adicionar</button></form></div>
+<div class="band lics"><h3>A licença de casamento em Massachusetts</h3><p class="jan" id="jan"></p>
+<ol class="lic"><li><p>Vão os dois juntos, pessoalmente, a qualquer <b>city ou town clerk</b> de Massachusetts e preencham a Notice of Intention of Marriage. Não precisa ser a cidade onde moram.</p></li><li><p>Levem documento com foto e a taxa. Os documentos e o valor mudam de cidade para cidade, e várias pedem o número do Social Security. Liguem antes.</p></li><li><p>Existe uma espera obrigatória de 3 dias. A licença vale 60 dias a partir da entrada e só serve dentro de Massachusetts.</p></li><li><p>Entreguem a licença a quem vai celebrar. Depois da cerimônia, ele assina e devolve à mesma cidade que emitiu.</p></li><li><p>Se quem vai celebrar é de outro estado, ele precisa de autorização de Massachusetts antes do dia. Vejam isso com meses de antecedência.</p></li><li><p>Se um de vocês for brasileiro, registrem o casamento no consulado e depois façam a transcrição em um cartório no Brasil para ele produzir efeitos lá.</p></li></ol>
+<p class="sm" style="margin-top:10px">Fontes: <a href="https://www.mass.gov/guides/getting-married-in-massachusetts-before-the-wedding">Mass.gov</a>, <a href="https://www.boston.gov/departments/registry/how-get-married">cidade de Boston</a> e <a href="https://www.gov.br/pt-br/servicos/registrar-casamento-no-exterior">gov.br</a>. Consultado em dezembro de 2026. Confirmem com a cidade antes de ir.</p></div>
+</section>
+
+<section id="s-nos" hidden>
+<style>
+.q{padding:24px 0;border-bottom:1px solid var(--line)}.q>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.q textarea{border-width:2px}.q label:first-child textarea{border-color:var(--mar)}.q label+label textarea{border-color:var(--pink)}
+@media(max-width:600px){.q>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band"><h2>Nós dois</h2><p class="lead">Cada um responde sozinho primeiro, sem olhar a resposta do outro. Depois sentem juntos e conversem sobre o que ficou diferente.</p>
+<div id="ql"></div><label style="margin-top:28px"><span style="font:400 24px Gloock,Georgia,serif;color:var(--ink)">Anotações livres</span><textarea id="notas" data-s="us|notas|t" style="min-height:160px" placeholder="Ideias, links, nomes de músicas, tudo que não quiserem esquecer"></textarea></label></div>
+</section>
+</main>
+<style>
+#toast{width:max-content;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--wine);color:#fff;border:1px solid #ffffff40;border-radius:10px;padding:10px 16px;display:flex;gap:14px;align-items:center;z-index:20;max-width:calc(100vw - 24px)}
+#toast button{background:var(--mar);color:var(--wine)}
+</style>
+<div id="toast" role="status" hidden><span></span><button hidden>Desfazer</button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
