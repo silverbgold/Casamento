@@ -36,7 +36,7 @@ const T=[
 ['t05','a','2','Conversar com as duas famílias','Contem a época e perguntem sobre viagens e compromissos.'],
 ['t06','a','a','Separar uma conta só para o casamento','Fica fácil ver quanto já guardaram e de onde saiu cada pagamento.'],
 ['t07','b','a','Conversar com os anciãos sobre o local da cerimônia','Perguntem sobre uso do local, decoração, horário e limpeza.'],
-['t08','b','a','Convidar quem vai fazer o discurso de casamento','Se ele mora em outro estado, precisa de autorização de Massachusetts.'],
+['t08','b','a','Convidar quem vai fazer o discurso de casamento','Anotem na aba Escala. Se ele mora em outro estado, precisa de autorização de Massachusetts.'],
 ['t09','b','a','Conferir assembleias e eventos da congregação','Antes de fechar o dia, para ninguém ficar dividido.'],
 ['t10','b','2','Visitar de 3 a 5 locais para a festa','Levem as perguntas da aba Fornecedores.'],
 ['t11','b','2','Assinar o contrato do local da festa','Só depois de confirmar a cerimônia para o mesmo dia.'],
@@ -53,6 +53,7 @@ const T=[
 ['t22','d','a','Reservar um bloco de quartos em hotel','Peçam tarifa de grupo e data limite para devolver sem custo.'],
 ['t23','d','2','Planejar a lua de mel','Confiram passaporte e dias de folga no trabalho.'],
 ['t24','d','2','Escrever o convite em português e inglês',''],
+['t47','d','2','Completar a escala da cerimônia e da festa','Orações, som, indicadores e recepção ficam na aba Escala.'],
 ['t25','e','2','Enviar os convites','De 8 a 10 semanas antes, com data limite para responder.'],
 ['t26','e','n','Fazer teste de cabelo e maquiagem',''],
 ['t27','e','2','Montar a lista de presentes',''],
@@ -78,11 +79,16 @@ const T=[
 const CAT=[['local','Local da festa',14],['comida','Comida e bebida',32],['foto','Foto e vídeo',11],['deco','Decoração e flores',8],['vestido','Vestido, cabelo e maquiagem',8],['terno','Terno do noivo',3],['alianca','Alianças',4],['musica','Música e som',4],['bolo','Bolo e doces',4],['papel','Convites e lembranças',3],['hotel','Transporte e hospedagem',2],['doc','Licença e documentos',1],['reserva','Reserva para imprevistos',6],['lua','Lua de mel',0]];
 const ROT=[['r01','09:00','Cabelo e maquiagem'],['r02','11:30','Almoço leve para quem está se arrumando'],['r03','12:30','Fotos dos preparativos'],['r04','13:30','Noivo e padrinhos chegam à cerimônia'],['r05','14:00','Convidados chegam'],['r06','14:30','Cerimônia e discurso de casamento'],['r07','15:15','Assinatura da licença e cumprimentos'],['r08','15:45','Fotos com a família e fotos do casal'],['r09','17:00','Abertura da festa e recepção dos convidados'],['r10','17:45','Jantar'],['r11','19:00','Mensagens da família e agradecimentos'],['r12','19:30','Bolo, doces e café'],['r13','20:00','Música e dança'],['r14','22:00','Despedida']];
 const PER=[['q1','Qual das duas épocas você imagina, e por quê?'],['q2','Quantas pessoas deixariam esse dia perfeito para você?'],['q3','O que não pode faltar de jeito nenhum?'],['q4','O que a gente pode cortar sem sentir falta?'],['q5','Onde vale a pena gastar mais?'],['q6','A cerimônia deve ser em português, em inglês ou nos dois?'],['q7','Tem alguém da família que precisa de atenção especial nesse dia?'],['q8','Como você quer se sentir quando a festa terminar?']];
+const PARTES=[['c','Cerimônia'],['e','Entrada dos noivos'],['f','Festa']];
+const ESC=[['s01','c','Discurso de casamento','Combinem tema, duração e idioma. Se o orador mora em outro estado, precisa de autorização de Massachusetts.'],['s02','c','Oração inicial',''],['s03','c','Oração final',''],['s04','c','Conduzir o programa','Dá as boas-vindas e apresenta cada parte.'],['s05','c','Música da cerimônia','Cuida das músicas da entrada e da saída.'],['s06','c','Som e microfones',''],['s07','c','Vídeo e transmissão','Para quem mora longe e não puder vir.'],['s08','c','Indicador','Recebe e acomoda os convidados.'],['s09','c','Estacionamento',''],
+['s10','e','Padrinho',''],['s11','e','Madrinha',''],['s12','e','Entrar com a Bia',''],['s13','e','Daminha ou pajem','Leva as flores ou as alianças.'],
+['s14','f','Conduzir a festa','Anuncia o jantar, as mensagens e o bolo.'],['s15','f','Oração antes do jantar',''],['s16','f','Mensagem da família',''],['s17','f','Recepção e livro de presença',''],['s18','f','Cuidar dos presentes',''],['s19','f','Entregar os pagamentos no dia',''],['s20','f','Arrumação e limpeza','']];
+const REST=[['','A convidar'],['env','Convidado'],['sim','Confirmou'],['nao','Não pode']];
 const RESP=[['','A convidar'],['env','Convite enviado'],['sim','Vem'],['nao','Não vem']];
 const STV=[['','Pesquisando'],['vis','Visitado'],['fec','Contratado'],['nao','Descartado']];
 
 /* ---------- dados compartilhados ---------- */
-const COLS=['plan','tasks','budget','guests','vendors','day','us','dates'];
+const COLS=['plan','tasks','budget','guests','vendors','day','us','dates','team'];
 const S=Object.fromEntries(COLS.map(c=>[c,{}])),conf={},Q={},LS='nosso-casamento';
 let db=null,modo='esperando',pronto;const espera=new Promise(r=>pronto=r),lido={},le={};
 for(const c of COLS)lido[c]=new Promise(r=>le[c]=r);
@@ -152,6 +158,14 @@ const X=(a,l)=>`<button class="x" data-a="${a}" aria-label="${esc(l)}" title="${
 /* ---------- desenho de cada parte ---------- */
 const linhaT=(t,curta)=>`<div class="t${t.ok?' ok':''}${curta?' c':''}"><input type="checkbox" data-s="tasks|${t.id}|ok" aria-label="${esc(t.t)}"${t.ok?' checked':''}><div><b>${esc(t.t)}</b>${curta?`<p>${esc(nome(t.q))}, ${prazo(t)<=hoje()?'comecem já':'até '+fdc(prazo(t))}</p>`:t.x?`<p>${esc(t.x)}</p>`:''}</div>${curta?'':`<select data-s="tasks|${t.id}|q" aria-label="Quem cuida">${quem(t.q)}</select>${X('delt|'+t.id,'Remover tarefa')}`}</div>`;
 
+/* escala: funções fixas, seguidas das pessoas a mais na mesma função, e depois as funções novas */
+const equipe=()=>{const n=Object.entries(S.team).filter(([,v])=>v.novo).map(([id,v])=>({id,...v})),fx=ESC.map(([id,g,f,x])=>({id,g,f,x,...S.team[id]}));
+  return[...fx.flatMap(r=>[r,...n.filter(v=>v.a===r.id)]),...n.filter(v=>!v.a)].filter(r=>!r.hide)};
+const semNome=r=>!r.p||r.r==='nao';
+const linhaE=r=>`<div class="e${r.p&&r.r==='sim'?' sim':''}"><div class="ef"><b>${esc(r.f)}</b>${r.x?`<p>${esc(r.x)}</p>`:''}</div>${inp(`team|${r.id}|p`,r.p,'Pessoa','maxlength="100"')}<label>Resposta<select data-s="team|${r.id}|r">${op(REST,r.r)}</select></label>${X('dele|'+r.id,'Remover '+r.f)}<details data-d="${r.id}"${aberto.has(r.id)?' open':''}><summary>Convite, telefone e substituto</summary><div class="em">${inp(`team|${r.id}|f`,r.f,'Função','maxlength="100"')}${inp(`team|${r.id}|t`,r.t,'Telefone','inputmode="tel"')}${inp(`team|${r.id}|h`,r.h,'Chegar às','type="time"')}${inp(`team|${r.id}|s`,r.s,'Substituto','maxlength="100"')}<label class="o">Detalhes para a pessoa, vão junto no convite<textarea data-s="team|${r.id}|o">${esc(r.o)}</textarea></label><div class="bs"><button data-a="convite|${r.id}">Copiar convite</button><button data-a="outrap|${r.id}">Mais uma pessoa nesta função</button>${r.s?`<button data-a="sub|${r.id}">Passar para ${esc(r.s)}</button>`:''}</div></div></details></div>`;
+const aberto=new Set();let folhaE=false;
+document.addEventListener('click',e=>{const x=e.target.closest('summary')?.parentElement,d=x?.dataset.d;if(d)x.open?aberto.delete(d):aberto.add(d)});
+
 let filtro='abertas';
 const R={
  inicio(){
@@ -202,6 +216,14 @@ const R={
   const l=Object.entries(S.vendors);
   $('vl').innerHTML=CAT.map(([k,n])=>{const x=l.filter(([,v])=>(v.t||'local')===k).sort((a,b)=>(a[1].p||1e9)-(b[1].p||1e9));return x.length?`<div class="fase"><div><h3>${n}</h3></div>${x.map(([i,v])=>`<div class="v">${inp(`vendors|${i}|n`,v.n,'Nome')}${inp(`vendors|${i}|c`,v.c,'Contato','placeholder="Telefone, email ou site"')}${inp(`vendors|${i}|p`,v.p?usd(v.p):'','Preço','data-n inputmode="decimal"')}<label>Situação<select data-s="vendors|${i}|s">${op(STV,v.s)}</select></label>${X('delv|'+i,'Remover '+(v.n||'fornecedor'))}<label class="n">Anotações<textarea data-s="vendors|${i}|o">${esc(v.o)}</textarea></label>${v.s==='fec'&&v.p?(S.budget[k]?.real===v.p?'<p class="u sm mut">Já está no orçamento.</p>':`<button class="u" data-a="usa|${i}">Colocar no orçamento</button>`):''}</div>`).join('')}</div>`:''}).join('')||'<p class="vaz">Nenhum fornecedor ainda. O primeiro a procurar é o local da festa.</p>';
  },
+ escTopo(){
+  const l=equipe();$('en').innerHTML=[[l.filter(r=>r.p&&r.r==='sim').length===1?'confirmada':'confirmadas',r=>r.p&&r.r==='sim'],['esperando resposta',r=>r.p&&r.r!=='sim'&&r.r!=='nao'],['sem ninguém',semNome]].map(([n,f])=>`<div><b>${l.filter(f).length}</b>${n}</div>`).join('');
+  $('ev').innerHTML=`<button data-a="folha|" aria-pressed="${!folhaE}">Editar</button><button data-a="folha|1" aria-pressed="${folhaE}">Ver a folha pronta</button><button data-a="copiae">Copiar escala</button>`;$('ea').hidden=folhaE;
+ },
+ escala(){
+  const p=P(),l=equipe();
+  $('el').innerHTML=folhaE?`<div class="folha"><h3>Andrew e Bia</h3><p>${p.date?fd(D(p.date)):p.season?EP[p.season].nome:'Data a definir'}</p>${PARTES.map(([k,n])=>{const x=l.filter(r=>r.g===k);return x.length?`<h4>${n}</h4><dl>${x.map(r=>`<div><dt>${esc(r.f)}</dt><dd>${semNome(r)?'<span class="ad">a definir</span>':esc(r.p)}${!semNome(r)&&(r.h||r.r!=='sim')?`<small>${[r.h?'chegar às '+esc(r.h):'',r.r!=='sim'?'a confirmar':''].filter(Boolean).join(', ')}</small>`:''}</dd></div>`).join('')}</dl>`:''}).join('')}</div>`:PARTES.map(([k,n])=>{const x=l.filter(r=>r.g===k);return x.length?`<div class="fase"><div><h3>${n}</h3><span class="mut">${x.filter(r=>r.p&&r.r==='sim').length} de ${x.length} confirmadas</span></div>${x.map(linhaE).join('')}</div>`:''}).join('');
+ },
  dia(){
   const p=P(),b=base();
   $('dbase').textContent='Uma sugestão de roteiro para começar. Mudem horários e textos à vontade. '+(p.date?'':'Se casarem em outubro, adiantem as fotos, porque escurece perto das 18h.');
@@ -216,8 +238,8 @@ const R={
   if(document.activeElement!==$('outra'))$('outra').value=p.date||'';
   document.querySelectorAll('select.quem').forEach(s=>{if(s===document.activeElement)return;const v=s.value||'2';s.innerHTML=quem(v)});
  }};
-const ALVO={inicio:'s-inicio',data:'ep',tarefas:'tl',orcamento:'ol',convidados:'gl',fornecedores:'vl',dia:'rl',nos:'ql'};
-const DEP={plan:['fixos','inicio','data','tarefas','orcTopo','orcamento','convidados','dia','nos'],tasks:['inicio','tarefas'],budget:['inicio','orcTopo','orcamento','fornecedores'],guests:['inicio','convTopo','convidados'],vendors:['fornecedores'],day:['dia'],us:['nos','fixos'],dates:['data']};
+const ALVO={inicio:'s-inicio',data:'ep',tarefas:'tl',orcamento:'ol',convidados:'gl',fornecedores:'vl',escala:'el',dia:'rl',nos:'ql'};
+const DEP={plan:['fixos','inicio','data','tarefas','orcTopo','orcamento','convidados','escala','dia','nos'],tasks:['inicio','tarefas'],budget:['inicio','orcTopo','orcamento','fornecedores'],guests:['inicio','convTopo','convidados'],vendors:['fornecedores'],day:['dia'],us:['nos','fixos'],dates:['data'],team:['escTopo','escala']};
 /* Nada é redesenhado enquanto alguém digita ou está com o dedo na tela. O que mudou fica em `sujo` até soltar. */
 const sujo=new Set();let dedo=false,mexendo=false;const limpa=ms=>setTimeout(()=>[...sujo].forEach(parte),ms||0);
 function parte(n){
@@ -243,7 +265,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const c=e.target.datas
   if(c==='guests')salva(c,i,{n:v('f-gn'),q:Math.max(1,Math.round(num(v('f-gq'))||1)),l:v('f-gl')});
   if(c==='vendors')salva(c,i,{t:v('f-vt'),n:v('f-vn'),p:num(v('f-vp'))});
   if(c==='day')salva(c,i,{novo:true,h:v('f-dh'),t:v('f-dt')});
-  const k={tasks:['f-tt'],budget:['f-bn','f-bv'],guests:['f-gn'],vendors:['f-vn','f-vp'],day:['f-dh','f-dt']}[c];k.forEach(x=>$(x).value='');if(c==='guests')$('f-gq').value=1;
+  if(c==='team')salva(c,i,{novo:true,g:v('f-eg'),f:v('f-ef'),p:v('f-ep')});
+  const k={team:['f-ef','f-ep'],tasks:['f-tt'],budget:['f-bn','f-bv'],guests:['f-gn'],vendors:['f-vn','f-vp'],day:['f-dh','f-dt']}[c];k.forEach(x=>$(x).value='');if(c==='guests')$('f-gq').value=1;
   toast('Adicionado');$(k[0]).focus({preventScroll:true})});
 const tira=(c,id,fixo,m)=>{const v={...S[c][id]};fixo?salva(c,id,{hide:true}):salva(c,id,null);toast(m,()=>fixo?salva(c,id,{hide:false}):salva(c,id,v))};
 const copia=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('Não deu para copiar neste aparelho.')}};
@@ -257,6 +280,14 @@ const A={
  delt:i=>tira('tasks',i,T.some(t=>t[0]===i),'Tarefa removida.'),
  delb:i=>tira('budget',i,0,'Item removido.'),delg:i=>tira('guests',i,0,'Convidado removido.'),delv:i=>tira('vendors',i,0,'Fornecedor removido.'),
  delr:i=>tira('day',i,ROT.some(r=>r[0]===i),'Removido do roteiro.'),
+ dele:i=>tira('team',i,ESC.some(r=>r[0]===i),'Função removida da escala.'),
+ folha:v=>{folhaE=!!v;R.escTopo();R.escala()},
+ outrap:i=>{const r=equipe().find(x=>x.id===i),n=novo();salva('team',n,{novo:true,g:r.g,f:r.f,...(ESC.some(x=>x[0]===i)?{a:i}:r.a?{a:r.a}:{})});toast('Mais um lugar em '+r.f+'.')},
+ sub:i=>{const v={...S.team[i]};salva('team',i,{p:v.s,s:'',t:'',r:''});toast(v.s+' agora está nesta função.',()=>salva('team',i,{p:v.p||'',s:v.s,t:v.t||'',r:v.r||''}))},
+ convite:i=>{const r=equipe().find(x=>x.id===i),p=P();if(!r.p)return toast('Escrevam o nome da pessoa primeiro.');
+  copia([`Oi, ${r.p}! Tudo bem?`,'',`Vamos nos casar ${p.date?'no dia '+fd(D(p.date)):p.season==='o'?'no outono de 2027':p.season==='p'?'na primavera de 2028':'em breve e estamos escolhendo a data'}, e você é uma pessoa muito especial para nós. Por isso pensamos em você para esta parte: ${r.f}.${r.h?` A ideia é chegar às ${r.h}.`:''}`,r.o?'\n'+r.o:'','','Você aceita? Se não puder, fique à vontade para dizer.','','Com carinho,','Andrew e Bia'].filter((x,n,a)=>x||a[n-1]).join('\n'),'Convite copiado. É só colar na conversa.')},
+ copiae:()=>{const l=equipe(),p=P(),f=l.filter(semNome).length;if(f===l.length)return toast('Coloquem pelo menos um nome primeiro.');
+  copia(['Escala do casamento de Andrew e Bia',p.date?fd(D(p.date)):p.season?EP[p.season].nome:'Data a definir',...PARTES.flatMap(([k,n])=>{const x=l.filter(r=>r.g===k&&!semNome(r));return x.length?['',n,...x.map(r=>`• ${r.f}: ${r.p}${r.h?', chegar às '+r.h:''}${r.r==='sim'?'':' (a confirmar)'}`)]:[]})].join('\n'),f?`Escala copiada. ${f===1?'1 função sem ninguém ficou':f+' funções sem ninguém ficaram'} de fora.`:'Escala copiada.')},
  usa:i=>{const v=S.vendors[i];salva('budget',v.t||'local',{real:v.p});toast('Preço colocado como contratado no orçamento.')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const[a,...x]=b.dataset.a.split('|');A[a](...x)}});
 $('gc').onclick=()=>copia(['Nome\tQuantos\tLado\tResposta\tMesa\tObservação',...Object.values(S.guests).sort((a,b)=>(a.n||'').localeCompare(b.n||'','pt')).map(g=>[g.n,g.q||1,nome(g.l||'2'),(RESP.find(r=>r[0]===(g.r||''))||RESP[0])[1],g.m||'',g.o||''].join('\t'))].join('\n'),'Lista copiada. Dá para colar em uma planilha.');
@@ -294,7 +325,7 @@ $('co').innerHTML=cena({id:'o',sky:['#f9b23e','#ffe2a0'],sun:[210,150,'#fff0c2']
 $('cp').innerHTML=cena({id:'p',sky:['#6cc7d3','#d8f3e6'],sun:[990,130,'#fffbe0'],h:['#74bd9a','#3f9a63','#7cc465'],m:['#4aa56b','#2f8a56','#f0a3c2','#63b56f'],path:'#f0e2bd',sh:'#1f5c3c',tr:['#8a5a48','#5f3a33','#402522'],c:['#bb3f79','#d9659a','#ee8db5','#f8b3cf','#fdd6e4','#fff4f8'],cs:'#5f3a33',leaf:petala});
 
 /* ---------- início ---------- */
-$('f-tp').innerHTML=op(FASES.map(f=>[f[0],f[2]]),'a');$('f-vt').innerHTML=op(CAT.filter(c=>c[0]!=='reserva').map(c=>[c[0],c[1]]),'local');
+$('f-eg').innerHTML=op(PARTES,'c');$('f-tp').innerHTML=op(FASES.map(f=>[f[0],f[2]]),'a');$('f-vt').innerHTML=op(CAT.filter(c=>c[0]!=='reserva').map(c=>[c[0],c[1]]),'local');
 $('gf').innerHTML+=op([['0','A convidar'],...RESP.slice(1)],'x');
 function comeca(d){for(const n in R)R[n]();aba(1);if(d&&d.f)for(const k in d.f)if($(k))$(k).value=d.f[k];liga()}
 const h=window.claude?.hot;h?.snapshot?.(()=>({f:Object.fromEntries([...document.querySelectorAll('[id^=f-]')].map(e=>[e.id,e.value]))}));

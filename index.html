@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nosso casamento</title>
-<meta name="claude:search" content="Planejador de casamento em português para um casal usar junto. Compara duas épocas, outono de 2027 e primavera de 2028, e guarda tarefas com prazo, orçamento, convidados, fornecedores, roteiro do dia e perguntas para os dois responderem. Visual de árvore metade outono, metade primavera, em vinho, laranja e rosa. Também: wedding planner, checklist de casamento, lista de convidados.">
+<meta name="claude:search" content="Planejador de casamento em português para um casal usar junto. Compara duas épocas, outono de 2027 e primavera de 2028, e guarda tarefas com prazo, orçamento, convidados, fornecedores, escala de quem faz discurso, oração e cada função, roteiro do dia e perguntas para os dois responderem. Visual de árvore metade outono, metade primavera, em vinho, laranja e rosa. Também: wedding planner, checklist de casamento, lista de convidados.">
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b0811);--ink:light-dark(#2b0a1b,#fcebf2);--mut:light-dark(#74505f,#cda8b7);--tint:light-dark(#fdeef4,#2d1020);--line:light-dark(#ecd3dd,#512a3c);--ac:light-dark(#b5123e,#ff86a3);--on:light-dark(#fff,#2b0a1b);--field:light-dark(#fff,#240c18);--wine:#3b0a24;--mar:#f7a531;--pink:#f6a5c6}
@@ -41,7 +41,7 @@ header .nm{font-size:22px;margin-top:10px}
 header .cd{font-size:17px}header .cd b{display:block;font:400 clamp(28px,4vw,38px)/1.1 Gloock,Georgia,serif}
 </style>
 <nav aria-label="Partes do planejador" id="nav">
-<a href="#inicio">Início</a><a href="#data">Data</a><a href="#tarefas">Tarefas</a><a href="#orcamento">Orçamento</a><a href="#convidados">Convidados</a><a href="#fornecedores">Fornecedores</a><a href="#dia">O dia</a><a href="#nos">Nós dois</a>
+<a href="#inicio">Início</a><a href="#data">Data</a><a href="#tarefas">Tarefas</a><a href="#orcamento">Orçamento</a><a href="#convidados">Convidados</a><a href="#fornecedores">Fornecedores</a><a href="#escala">Escala</a><a href="#dia">O dia</a><a href="#nos">Nós dois</a>
 </nav>
 <div id="aviso" role="status" hidden></div>
 
@@ -175,6 +175,24 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:14px 
 <details><summary>Buffet</summary><ul><li>O preço por pessoa já inclui equipe, louça, taxa de serviço e imposto?</li><li>Até que dia podemos mudar o número final de convidados?</li><li>Criança paga quanto?</li><li>Como vocês cuidam de alergias e restrições alimentares?</li><li>Quando é a prova do cardápio e quantas pessoas podem ir?</li></ul></details>
 <details><summary>Fotografia e vídeo</summary><ul><li>Quem vai fotografar no dia é a mesma pessoa do portfólio?</li><li>Podemos ver um casamento completo, do começo ao fim?</li><li>Quantas horas estão incluídas e quanto custa a hora extra?</li><li>Em quanto tempo recebemos as fotos e em que formato?</li></ul></details>
 <details><summary>Decoração, música e bolo</summary><ul><li>Montagem, entrega e retirada estão no preço?</li><li>Quais flores estão na época e custam menos?</li><li>Podemos enviar uma lista do que tocar e do que não tocar?</li><li>Quem assume se vocês ficarem doentes no dia?</li></ul></details></div>
+</section>
+
+<section id="s-escala" hidden>
+<style>
+.e{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 160px 44px;gap:4px 12px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}
+.e .ef{align-self:center}.e .ef p{font-size:14px;color:var(--mut)}.e.sim select{background:var(--mar);color:#3b0a24;font-weight:600}
+.e details{grid-column:1/-1;border:0}.e summary{font-size:15px;padding:10px 0;color:var(--ac)}
+.em{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-bottom:10px}.em .o{grid-column:1/-1}.em .o textarea{min-height:64px}.em .bs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.folha{background:var(--wine);color:#fff;border-radius:14px;padding:clamp(22px,4vw,44px);max-width:720px;margin:22px auto 0}
+.folha h3{font-size:clamp(30px,5vw,42px)}.folha h4{font:400 24px/1.1 Gloock,Georgia,serif;color:var(--mar);margin:28px 0 6px}
+.folha dl{margin:0}.folha dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:8px 0;border-bottom:1px solid #ffffff2e}.folha dd{margin:0;font-weight:600}.folha .ad{font-weight:400;color:#f3cfdd}.folha dd small{display:block;font-weight:400;font-size:14px;color:#f3cfdd}
+@media(max-width:700px){.e{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.e .ef{grid-column:1/-1;padding-right:48px}.e{position:relative}.e>.x{position:absolute;right:-8px;top:8px}.em{grid-template-columns:1fr 1fr}}
+</style>
+<div class="band"><h2>Escala</h2><p class="lead">Quem faz o discurso, as orações e cada função do dia. Escrevam o nome, copiem o convite para mandar e marquem quando a pessoa confirmar.</p>
+<div class="nums" id="en"></div>
+<div class="seg" id="ev"></div>
+<form class="add" data-f="team" id="ea"><label class="w">Outra função<input id="f-ef" required maxlength="100" placeholder="Leitura de um texto"></label><label>Parte<select id="f-eg"></select></label><label>Pessoa<input id="f-ep" maxlength="100"></label><button class="go">Adicionar</button></form>
+<div id="el"></div></div>
 </section>
 
 <section id="s-dia" hidden>

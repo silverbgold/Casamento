@@ -2,7 +2,7 @@
 
 Planejador de casamento de Andrew e Bia, em português.
 
-Compara duas épocas (outono de 2027 e primavera de 2028) e reúne data, tarefas com prazo, orçamento, convidados, fornecedores, roteiro do dia, licença de casamento em Massachusetts e perguntas para os dois responderem.
+Compara duas épocas (outono de 2027 e primavera de 2028) e reúne data, tarefas com prazo, orçamento, convidados, fornecedores, escala de quem faz cada função (discurso, orações, som, recepção), roteiro do dia, licença de casamento em Massachusetts e perguntas para os dois responderem.
 
 ## Arquivos
 
